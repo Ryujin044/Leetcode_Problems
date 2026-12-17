@@ -3,13 +3,11 @@ class Solution:
         res = []
         path = []
         def backtrack(idx):
-            if idx==len(nums):
-                res.append(path.copy())
-                return
-            path.append(nums[idx])
-            backtrack(idx+1)
-            path.pop()
-            backtrack(idx+1)
+            res.append(path.copy())
+            for i in range(idx,len(nums)):
+                path.append(nums[i])
+                backtrack(i+1)
+                path.pop()
         backtrack(0)
         return res
         
